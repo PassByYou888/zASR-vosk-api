@@ -1,0 +1,51 @@
+{
+  "schema": "zASR-vosk-api-screenshots-v1",
+  "generated_on": "2026-12-23",
+  "source": "Real local runs of the zASR-vosk-api service and demos on CPU with Vosk small Chinese 0.22",
+  "screenshots": [
+    {
+      "file": "demos/screenshots/1700_pascal_cli.jpg",
+      "demo": "_1700_ZASR_vosk_api_CLI",
+      "kind": "cli",
+      "format": "JPEG",
+      "width": 1720,
+      "height": 530,
+      "bytes": 129974,
+      "sha256": "8f8025d796060602a322ad718df0fdfcd9e8eb8858fa9d4b8af7636371537f28",
+      "description": "Pascal CLI self-test 10/10 PASS output for the Chinese sample (CPU INT16)"
+    },
+    {
+      "file": "demos/screenshots/1701_webui_desktop.jpg",
+      "demo": "_1701_ZASR_vosk_api_WebUI",
+      "kind": "webui_desktop",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 900,
+      "bytes": 122725,
+      "sha256": "26f18e3b095bd099bb3a174196bc3b6e629ac6d0b8639f5dd40d5cc90db77b17",
+      "description": "Responsive WebUI desktop transcription result for the built-in Chinese sample (CPU INT16)"
+    },
+    {
+      "file": "demos/screenshots/1701_webui_mobile.jpg",
+      "demo": "_1701_ZASR_vosk_api_WebUI",
+      "kind": "webui_mobile",
+      "format": "JPEG",
+      "width": 500,
+      "height": 1500,
+      "bytes": 109380,
+      "sha256": "9ed98134d5125061b2740fba1b0f059ee42025d63987178ebb165db161df9e69",
+      "description": "Responsive WebUI mobile layout transcription result for the built-in Chinese sample (CPU INT16)"
+    },
+    {
+      "file": "demos/screenshots/1702_file_batch.jpg",
+      "demo": "_1702_ZASR_vosk_api_FileReader",
+      "kind": "file_batch",
+      "format": "JPEG",
+      "width": 1380,
+      "height": 357,
+      "bytes": 65445,
+      "sha256": "46c399b2ad80aae00220884470d3495c8b316c7391b0377970ee2e853d6c5bcd",
+      "description": "File batch transcription run with 1/1 Chinese audio file completed (CPU INT16)"
+    }
+  ]
+}

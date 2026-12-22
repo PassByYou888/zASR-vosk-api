@@ -1,0 +1,35 @@
+{
+  "demo": "_1702_ZASR_vosk_api_FileReader",
+  "generated_at": "2026-12-23 06:03:06",
+  "input": "<repo>/samples",
+  "model": "vosk-model-small-cn-0.22",
+  "language": "auto",
+  "use_itn": true,
+  "bridge": "http://127.0.0.1:8082/ASR/asr.transcribe",
+  "total": 1,
+  "ok_count": 1,
+  "fail_count": 0,
+  "total_audio_s": 5.622,
+  "total_elapsed_s": 3.221,
+  "wall_s": 3.562,
+  "items": [
+    {
+      "index": 1,
+      "file": "zh.mp3",
+      "path": "<repo>/samples/zh.mp3",
+      "ok": true,
+      "text": "开放时间早上九点至下午五点",
+      "raw_text": "开放 时间 早上 九点 至 下午 五点",
+      "language": "zh",
+      "language_probability": 0.0,
+      "compute_type": "int16",
+      "device": "cpu",
+      "model": "vosk-model-small-cn-0.22",
+      "duration_s": 5.622,
+      "elapsed_s": 3.221,
+      "rtf": 0.5729,
+      "wall_ms": 3559.3,
+      "audio_bytes": 44973
+    }
+  ]
+}

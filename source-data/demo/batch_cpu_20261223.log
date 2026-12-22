@@ -1,0 +1,12 @@
+zASR-vosk-api Batch File Transcription
+Input : <repo>/samples
+Model : vosk-model-small-cn-0.22 | Language: auto | ITN flag: on
+Bridge: http://127.0.0.1:8082/ASR/asr.transcribe
+Files : 1
+------------------------------------------------------------------------------
+[1/1] OK   zh.mp3               5.62s audio    3.22s infer  RTF 0.573  [zh/cpu/int16]
+       开放时间早上九点至下午五点
+------------------------------------------------------------------------------
+Summary: 1/1 succeeded | audio 5.62s | inference 3.22s | wall 3.56s
+JSON report: <out>/batch_report.json
+MD report  : <out>/batch_report.md

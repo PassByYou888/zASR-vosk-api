@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "data": {
+    "text": "开放时间早上九点至下午五点",
+    "raw_text": "开放 时间 早上 九点 至 下午 五点",
+    "language": "zh",
+    "requested_language": "auto",
+    "language_probability": 0.0,
+    "confidence": 0.9156,
+    "emotion": "",
+    "event": "",
+    "itn": false,
+    "requested_itn": true,
+    "tags": [],
+    "segments": [
+      {
+        "start": 0.69,
+        "end": 5.13,
+        "text": "开放时间早上九点至下午五点",
+        "raw_text": "开放 时间 早上 九点 至 下午 五点",
+        "words": [
+          {
+            "conf": 0.792648,
+            "end": 1.2,
+            "start": 0.69,
+            "word": "开放"
+          },
+          {
+            "conf": 1.0,
+            "end": 1.8,
+            "start": 1.2,
+            "word": "时间"
+          },
+          {
+            "conf": 1.0,
+            "end": 2.52,
+            "start": 1.83,
+            "word": "早上"
+          },
+          {
+            "conf": 1.0,
+            "end": 3.18,
+            "start": 2.52,
+            "word": "九点"
+          },
+          {
+            "conf": 0.616702,
+            "end": 3.78,
+            "start": 3.3,
+            "word": "至"
+          },
+          {
+            "conf": 1.0,
+            "end": 4.53,
+            "start": 3.81,
+            "word": "下午"
+          },
+          {
+            "conf": 1.0,
+            "end": 5.13,
+            "start": 4.53,
+            "word": "五点"
+          }
+        ]
+      }
+    ],
+    "duration_s": 5.622,
+    "sample_rate": 48000,
+    "channels": 1,
+    "elapsed_s": 4.866,
+    "rtf": 0.8656,
+    "device": "cpu",
+    "compute_type": "int16",
+    "audio_path": "<repo>/samples/zh.mp3",
+    "audio_bytes": 44973,
+    "model": "vosk-model-small-cn-0.22",
+    "model_id": "vosk-model-small-cn-0.22",
+    "audio_format": "mp3",
+    "wall_ms": 6360.2
+  }
+}

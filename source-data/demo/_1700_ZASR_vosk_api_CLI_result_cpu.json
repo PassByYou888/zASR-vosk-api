@@ -1,0 +1,81 @@
+{
+  "demo": "_1700_ZASR_vosk_api_CLI",
+  "time": "2026-12-23 05:58:34",
+  "endpoint": "ipc:asr",
+  "passed": 10,
+  "total": 10,
+  "ok": true,
+  "checks": [
+    {
+      "name": "service_ready",
+      "ok": true,
+      "detail": "ASR service ready: zASR-vosk-api 1.0.0  app=ASR  default=vosk-model-small-cn-0.22  models=1  ready=0  transcribe=0  fail=0"
+    },
+    {
+      "name": "client_connect",
+      "ok": true,
+      "detail": "endpoint=ipc:asr"
+    },
+    {
+      "name": "info",
+      "ok": true,
+      "detail": "zASR-vosk-api 1.0.0  app=ASR  default=vosk-model-small-cn-0.22  models=1  ready=0  transcribe=0  fail=0"
+    },
+    {
+      "name": "list_models",
+      "ok": true,
+      "detail": "count=1 default=vosk-model-small-cn-0.22 vosk-model-small-cn-0.22=stopped"
+    },
+    {
+      "name": "list_languages",
+      "ok": true,
+      "detail": "count=2 default=auto"
+    },
+    {
+      "name": "transcribe_vosk",
+      "ok": true,
+      "detail": "[vosk-model-small-cn-0.22 lang=zh device=cpu] \"开放时间早上九点至下午五点\"  audio=5.62s  elapsed=4.96s rtf=0.883"
+    },
+    {
+      "name": "error_unknown_model",
+      "ok": true,
+      "detail": "code=UNKNOWN_MODEL msg=unknown model 'no_such_model' (known: vosk-model-small-cn-0.22)"
+    },
+    {
+      "name": "error_missing_audio",
+      "ok": true,
+      "detail": "code=AUDIO_NOT_FOUND msg=audio file does not exist: <repo>/demos/pascal/Binary/definitely_missing_audio.wav"
+    },
+    {
+      "name": "model_ready",
+      "ok": true,
+      "detail": "vosk-model-small-cn-0.22=ready ready_total=1"
+    },
+    {
+      "name": "service_stopped",
+      "ok": true,
+      "detail": "service stopped"
+    }
+  ],
+  "transcriptions": [
+    {
+      "ok": true,
+      "model": "vosk-model-small-cn-0.22",
+      "text": "开放时间早上九点至下午五点",
+      "language": "zh",
+      "requested_language": "auto",
+      "emotion": "",
+      "event": "",
+      "device": "cpu",
+      "audio_path": "<repo>/samples/zh.mp3",
+      "audio_format": "mp3",
+      "sample_rate": 48000,
+      "duration_s": 5.622,
+      "elapsed_s": 4.963,
+      "rtf": 0.883,
+      "wall_ms": 6502.6,
+      "error_code": "",
+      "error_message": ""
+    }
+  ]
+}

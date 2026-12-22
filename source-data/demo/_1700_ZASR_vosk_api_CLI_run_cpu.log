@@ -1,0 +1,14 @@
+demo exe dir: <repo>/demos/pascal/Binary
+service config: python=<control-python> script=<repo>/asr_lf_service.py
+service search: script found: <repo>/asr_lf_service.py | python from ASR_SERVICE_PYTHON (lingofuse ok): <control-python>
+audio input: <repo>/samples/zh.mp3
+[PASS] service_ready - ASR service ready: zASR-vosk-api 1.0.0  app=ASR  default=vosk-model-small-cn-0.22  models=1  ready=0  transcribe=0  fail=0
+[PASS] client_connect - endpoint=ipc:asr
+[PASS] info - zASR-vosk-api 1.0.0  app=ASR  default=vosk-model-small-cn-0.22  models=1  ready=0  transcribe=0  fail=0
+[PASS] list_models - count=1 default=vosk-model-small-cn-0.22 vosk-model-small-cn-0.22=stopped
+[PASS] list_languages - count=2 default=auto
+[PASS] transcribe_vosk - [vosk-model-small-cn-0.22 lang=zh device=cpu] "开放时间早上九点至下午五点"  audio=5.62s  elapsed=4.96s rtf=0.883
+[PASS] error_unknown_model - code=UNKNOWN_MODEL msg=unknown model 'no_such_model' (known: vosk-model-small-cn-0.22)
+[PASS] error_missing_audio - code=AUDIO_NOT_FOUND msg=audio file does not exist: <repo>/demos/pascal/Binary/definitely_missing_audio.wav
+[PASS] model_ready - vosk-model-small-cn-0.22=ready ready_total=1
+[PASS] service_stopped - service stopped
