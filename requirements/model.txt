@@ -1,0 +1,14 @@
+# zASR-vosk-api worker environment (the envs/vosk interpreter).
+# Verified with Python 3.12.10 and vosk 0.3.45 on CPU (int16 PCM / Kaldi).
+#
+# vosk wheels are self-contained; no PyTorch or CUDA wheel is required.
+# Install into the worker virtual environment:
+#   pip install -r requirements/model.txt
+vosk>=0.3.45
+numpy>=1.26
+scipy>=1.10.0
+soundfile>=0.12.1
+
+# Audio decoding uses soundfile (libsndfile); resampling to 16 kHz mono uses
+# scipy.signal.resample_poly. Model downloading is handled separately by
+# scripts/download_models.py.

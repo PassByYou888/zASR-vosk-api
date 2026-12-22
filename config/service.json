@@ -1,0 +1,50 @@
+{
+  "app": "ASR",
+  "endpoint": "ipc:asr",
+  "out_dir": "${ASR_LAB_ROOT}/out",
+  "log_dir": "logs",
+  "default_model": "vosk-model-small-cn-0.22",
+  "max_audio_bytes": 268435456,
+  "worker_start_timeout_s": 180,
+  "worker_call_timeout_s": 300,
+  "models": {
+    "vosk-model-small-cn-0.22": {
+      "title": "Vosk small Chinese offline speech recognition (vosk-api / Kaldi) - zASR-vosk-api standalone edition",
+      "upstream": "https://github.com/alphacep/vosk-api",
+      "runtime": "vosk-api / KaldiRecognizer (Vosk small Chinese 0.22)",
+      "license": "Apache-2.0",
+      "adapter": "vosk_api",
+      "aliases": [
+        "vosk",
+        "vosk-api",
+        "vosk-cn",
+        "vosk-small-cn",
+        "vosk-model-small-cn",
+        "vosk-model-small-cn-0.22"
+      ],
+      "enabled": true,
+      "python": "${ASR_LAB_ROOT}/envs/vosk/Scripts/python.exe",
+      "model_dir": "${ASR_LAB_ROOT}/models/vosk-model-small-cn-0.22",
+      "required_files": [
+        "am/final.mdl",
+        "conf/mfcc.conf",
+        "conf/model.conf",
+        "graph/disambig_tid.int",
+        "graph/Gr.fst",
+        "graph/HCLr.fst",
+        "graph/phones/word_boundary.int",
+        "ivector/final.dubm",
+        "ivector/final.ie",
+        "ivector/final.mat",
+        "ivector/global_cmvn.stats",
+        "ivector/splice.conf"
+      ],
+      "device": "cpu",
+      "languages": [
+        "auto",
+        "zh"
+      ],
+      "notes": "Offline Vosk small Chinese model 0.22. The model is Mandarin-only, so language=auto|zh is reported as zh; there is no runtime language switch. Output is raw Chinese text without punctuation, with whitespace between adjacent Chinese characters removed for readability. use_itn is accepted for API compatibility but not applied. confidence is the mean Vosk word confidence when word timings are present. CPU only."
+    }
+  }
+}
