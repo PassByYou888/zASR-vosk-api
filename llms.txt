@@ -1,0 +1,59 @@
+# zASR-vosk-api
+
+## Identity
+
+zASR-vosk-api is the vosk-api entry in the zASR series. It is a single-backend offline speech-to-text project built around the Vosk small Chinese 0.22 model and the vosk-api / KaldiRecognizer runtime.
+
+App: ASR. Endpoint: ipc:asr. Default model id: vosk-model-small-cn-0.22. License: Apache-2.0.
+
+## Capabilities
+
+- Offline automatic speech recognition for Mandarin Chinese (zh); language=auto and language=zh are accepted, and transcripts always report language zh.
+- Vosk small Chinese 0.22 Kaldi model executed locally by the vosk Python package on CPU with 16-bit PCM input; no PyTorch, CUDA, or ONNX Runtime is required.
+- Word-level timing and confidence are returned in segments[].words; response confidence is the mean Vosk word confidence (0.9156 for the bundled clip). language_probability is 0.0.
+- Output has no punctuation and no inverse text normalization. raw_text keeps Vosk token spaces; text joins spaces between adjacent CJK characters. use_itn is accepted but itn is always false. emotion and event are empty, tags is [].
+- LingoFuse service exposes asr.info, asr.health, asr.list_models, asr.list_languages, asr.transcribe, asr.ping, asr.bye, and asr.shutdown.
+- HTTP demos through the LingoFuse HTTP Bridge: responsive WebUI and mobile web demo with one built-in Chinese sample, plus audio-file batch transcription with JSON and Markdown reports.
+- Pascal client units in clients/pascal; FPC 3.2.2 CLI self-test passes 10/10 checks.
+
+## Model source
+
+- Model catalogue: https://alphacephei.com/vosk/models
+- ModelScope mirror: https://www.modelscope.cn/models/PassByYou888/vosk-model-small-cn-0.22
+- Upstream runtime: https://github.com/alphacep/vosk-api
+- Required runtime files: 13 Kaldi/Vosk files (am/final.mdl, conf/mfcc.conf, conf/model.conf, graph/disambig_tid.int, graph/Gr.fst, graph/HCLr.fst, graph/phones/word_boundary.int, ivector/final.dubm, ivector/final.ie, ivector/final.mat, ivector/global_cmvn.stats, ivector/online_cmvn.conf, ivector/splice.conf); total 68,292,189 bytes.
+- License: Apache-2.0 per the Vosk models catalogue and model card. Weights are not committed to Git.
+
+## Quick commands
+
+```powershell
+$env:ASR_LAB_ROOT = "<path-to-data-root>"
+python scripts\download_models.py --check --hash
+python -X utf8 asr_lf_service.py --selftest --audio samples\zh.mp3 --language auto
+.\demos\pascal\Binary\_1700_ZASR_vosk_api_CLI.exe --auto
+powershell -ExecutionPolicy Bypass -File demos\web\_1701_ZASR_vosk_api_WebUI\start_web_demo.ps1
+python -X utf8 demos\file_batch\_1702_ZASR_vosk_api_FileReader\transcribe_files.py --input samples --out-dir out_batch --language auto
+```
+
+## Verified results
+
+- Model check: ok true, hash_checked true; 13 files, total 68,292,189 bytes, missing [] and bad [].
+- One-shot self-test CPU Chinese sample: ok true; text 开放时间早上九点至下午五点; confidence 0.9156; 5.622 s audio, elapsed 4.866 s, RTF 0.8656, device cpu, compute type int16.
+- Pascal CLI CPU: 10/10 PASS; zh.mp3 (5.62 s) transcribed in 4.963 s, RTF 0.883, device cpu, language zh.
+- WebUI CPU: zh.mp3 desktop run 3.12 s (RTF 0.556, word confidence 92.2%); mobile run 3.05 s (RTF 0.542, word confidence 92.0%).
+- File batch CPU: 1/1 succeeded; 5.62 s audio, 3.22 s inference, wall 3.56 s, RTF 0.573.
+- Platform: Windows x64 CPU validated; FPC 3.2.2 compiled 162,849 lines with 7 warnings and 0 errors. Delphi, Linux/macOS runtime, and GPU are not validated.
+
+## Main files
+
+- asr_lf_service.py: service entry point.
+- src/zasr/workers/vosk_api.py: Vosk small Chinese worker adapter.
+- config/service.json: single-model configuration.
+- scripts/download_models.py: model downloader and checksum verifier.
+- clients/pascal/: Pascal client units.
+- demos/pascal/_1700_ZASR_vosk_api_CLI/: Pascal CLI demo.
+- demos/web/_1701_ZASR_vosk_api_WebUI/: WebUI and mobile web demo.
+- demos/file_batch/_1702_ZASR_vosk_api_FileReader/: audio-file batch demo.
+- demos/screenshots/: real-run screenshots.
+- source-data/demo/: sanitized verification evidence.
+- docs/: API, build/run, demos, dependencies, and models documentation.
